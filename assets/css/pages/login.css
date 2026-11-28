@@ -1,0 +1,311 @@
+/* Login Page Specific Styles */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 1rem;
+}
+
+.login-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.logo {
+    width: 200px;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.login-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.login-subtitle {
+    color: #64748b;
+    font-size: 0.875rem;
+}
+
+/* Login specific form styles */
+.login-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.login-form .form-label {
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.login-form .form-input {
+    padding: 0.75rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+}
+
+.login-form .btn-primary {
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+    font-weight: 500;
+    border-radius: 4px;
+    text-align: center;
+    justify-content: center;
+}
+
+/* Login specific error styling */
+.login-error {
+    background: #fef2f2;
+    color: #dc2626;
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid #fecaca;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+/* Login footer */
+.login-footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.login-footer-text {
+    color: #64748b;
+    font-size: 0.875rem;
+}
+
+.login-footer-link {
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.login-footer-link:hover {
+    text-decoration: underline;
+}
+
+/* Remember me checkbox */
+.login-remember {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 1rem 0;
+}
+
+.login-remember-check {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.login-remember input[type="checkbox"] {
+    width: 1rem;
+    height: 1rem;
+}
+
+.login-remember label {
+    font-size: 0.875rem;
+    color: #374151;
+    margin: 0;
+}
+
+.login-forgot-link {
+    color: #3b82f6;
+    text-decoration: none;
+    font-size: 0.875rem;
+}
+
+.login-forgot-link:hover {
+    text-decoration: underline;
+}
+
+/* Loading state for login */
+.login-loading {
+    position: relative;
+}
+
+.login-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid transparent;
+    border-top: 2px solid #ffffff;
+    border-radius: 50%;
+    animation: login-spin 1s linear infinite;
+}
+
+@keyframes login-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Login animations */
+.login-card {
+    animation: login-fade-in 0.5s ease-out;
+}
+
+@keyframes login-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Two-factor authentication */
+.login-2fa {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.login-2fa-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.login-2fa-text {
+    font-size: 0.875rem;
+    color: #64748b;
+    margin-bottom: 1rem;
+}
+
+.login-2fa-input {
+    text-align: center;
+    font-size: 1.25rem;
+    letter-spacing: 0.5rem;
+    font-family: monospace;
+    font-weight: 600;
+}
+
+/* Social login */
+.login-social {
+    margin-top: 1.5rem;
+}
+
+.login-social-divider {
+    position: relative;
+    text-align: center;
+    margin: 1.5rem 0;
+}
+
+.login-social-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+.login-social-divider-text {
+    background: white;
+    padding: 0 1rem;
+    color: #64748b;
+    font-size: 0.875rem;
+}
+
+.login-social-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.login-social-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: white;
+    color: #374151;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.login-social-button:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    text-decoration: none;
+    color: #374151;
+}
+
+.login-social-button i {
+    font-size: 1.25rem;
+}
+
+/* Responsive login */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 0.5rem;
+    }
+    
+    .login-card {
+        padding: 1.5rem;
+        margin: 0;
+        border-radius: 8px;
+    }
+    
+    .logo {
+        width: 150px;
+        margin-bottom: 1rem;
+    }
+    
+    .login-title {
+        font-size: 1.25rem;
+    }
+    
+    .login-remember {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+    
+    .login-social-buttons {
+        gap: 0.5rem;
+    }
+}
+
+/* Removed dark mode - always use light mode for business consistency */

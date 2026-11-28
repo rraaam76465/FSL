@@ -1,0 +1,183 @@
+/* CRUD Forms Standardized Styling */
+/* This file ensures consistent button styling across all CRUD modules */
+
+/* Standard form actions container */
+.form-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: 16px;
+    padding: 0;
+}
+
+/* Standard button styling that should be preserved in all contexts */
+.form-actions .btn {
+    height: 38px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    border: none;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Primary button (Save/Update) styling */
+.form-actions .btn-success {
+    background-color: #22c55e;
+    color: white;
+}
+
+.form-actions .btn-success:hover {
+    background-color: #16a34a;
+}
+
+/* Secondary button (Cancel) styling */
+.form-actions .btn-secondary {
+    background-color: #6b7280;
+    color: white;
+}
+
+.form-actions .btn-secondary:hover {
+    background-color: #4b5563;
+}
+
+/* Critical: Force button styling when embedded in table cells */
+/* This overrides any table CSS that might interfere with button appearance */
+.inline-edit-form .form-actions {
+    display: flex !important;
+    gap: 8px !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    height: auto !important;
+    line-height: normal !important;
+}
+
+.inline-edit-form .form-actions .btn {
+    height: 38px !important;
+    padding: 8px 16px !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    border: none !important;
+    border-radius: 4px !important;
+    font-weight: 500 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    vertical-align: top !important;
+    box-sizing: border-box !important;
+}
+
+/* Ensure consistent icon spacing in buttons */
+.form-actions .btn i {
+    margin-right: 4px;
+    font-size: 14px;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+    .form-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .form-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Special handling for buttons in different contexts */
+.data-table .form-actions .btn {
+    /* Ensure table context doesn't override button styling */
+    font-family: inherit;
+    background-clip: padding-box;
+}
+
+/* Form state indicators */
+.form-actions .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.form-actions .btn:disabled:hover {
+    /* Prevent hover effects on disabled buttons */
+    background-color: inherit;
+}
+
+/* Loading state for AJAX submissions */
+.form-actions .btn.loading {
+    position: relative;
+    color: transparent;
+}
+
+.form-actions .btn.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: btn-spin 1s linear infinite;
+}
+
+@keyframes btn-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Documentation for developers */
+/*
+CRUD BUTTON STYLING STANDARDS:
+
+1. REGULAR FORMS (.form-actions):
+   - Use standard .btn classes with .btn-success and .btn-secondary
+   - Height: 38px, Padding: 8px 16px, Font-size: 14px
+
+2. INLINE EDIT FORMS (.inline-edit-form .form-actions):
+   - Automatically inherits styling through CSS specificity
+   - JavaScript should apply .inline-edit-form class to table row
+   - All button styling is preserved via !important declarations
+
+3. JAVASCRIPT REQUIREMENTS:
+   - Apply formActions styling when moving forms into table cells
+   - Use the standardized button styling function below:
+
+   function applyStandardButtonStyling(formCard) {
+       const formActions = formCard.querySelector('.form-actions');
+       if (formActions) {
+           // Styling is automatically applied via CSS
+           // Just ensure the .inline-edit-form class is on the parent row
+           const parentRow = formCard.closest('tr');
+           if (parentRow) {
+               parentRow.classList.add('inline-edit-form');
+           }
+       }
+   }
+
+4. CONSISTENCY REQUIREMENTS:
+   - ALL CRUD modules must use this standardized approach
+   - NO inline styles should override these standards
+   - ANY new button states must be added to this file
+
+5. TESTING:
+   - Visual comparison between regular and inline buttons must show no difference
+   - Test on multiple screen sizes and browsers
+   - Verify hover states work correctly in both contexts
+*/

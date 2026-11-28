@@ -1,0 +1,462 @@
+/* =========================
+   CSS Grid Table Component
+   Reference: css-grid-table-patterns.html
+   ========================= */
+
+:root {
+    --grid-border: #e5e7eb;
+    --grid-muted: #64748b;
+    --grid-header-bg: #f8fafc;
+    --grid-row-hover: #f9fafb;
+    --grid-group-bg: #eff6ff;
+    --grid-group-color: #1e40af;
+}
+
+/* Panel container */
+.panel {
+    background: white;
+    border: 1px solid var(--grid-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Grid header (column titles) */
+.grid-header {
+    display: grid;
+    align-items: center;
+    padding: 10px 16px;
+    padding-right: 33px; /* 16px + 17px scrollbar width to align with body */
+    background: var(--grid-header-bg);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--grid-muted);
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--grid-border);
+    white-space: nowrap;
+    gap: 0 12px; /* Default column spacing */
+}
+
+/* Grid body (scrollable area) */
+.grid-body {
+    max-height: 450px;
+    overflow-y: scroll; /* Always show scrollbar to match header padding */
+    scrollbar-gutter: stable; /* Modern browsers: reserve space for scrollbar */
+}
+
+/* Custom scrollbar styling */
+.grid-body::-webkit-scrollbar {
+    width: 17px;
+}
+
+.grid-body::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.grid-body::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 8px;
+    border: 4px solid #f1f5f9; /* Creates padding effect */
+}
+
+.grid-body::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Grid row */
+.grid-row {
+    display: grid;
+    align-items: center;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--grid-border);
+    font-size: 0.75rem;
+    gap: 0 12px; /* Default column spacing */
+}
+
+.grid-row:last-child {
+    border-bottom: none;
+}
+
+.grid-row:hover {
+    background: var(--grid-row-hover);
+}
+
+/* Group row (village headers, etc.) */
+.group-row {
+    padding: 8px 16px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--grid-group-bg);
+    border-bottom: 1px solid var(--grid-border);
+    color: var(--grid-group-color);
+}
+
+/* Inactive row state */
+.grid-row.row-inactive {
+    background: #fafafa;
+    color: #9ca3af;
+}
+
+/* Alignment utilities */
+.right {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.center {
+    text-align: center;
+}
+
+.mono {
+    font-family: monospace;
+}
+
+/* Badge for inactive */
+.badge-inactive {
+    background: #fee2e2;
+    color: #991b1b;
+    font-size: 0.6rem;
+    padding: 2px 5px;
+    border-radius: 3px;
+    margin-left: 6px;
+}
+
+/* Empty state */
+.empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    color: #94a3b8;
+}
+
+.empty-state i {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 8px;
+    opacity: 0.5;
+}
+
+/* Standard input in grid */
+.grid-input {
+    width: 70px;
+    text-align: center;
+    padding: 6px 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.grid-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+}
+
+/* Status badges */
+.status-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+.status-pending { background: #fef3c7; color: #92400e; }
+.status-entered { background: #dcfce7; color: #166534; }
+.status-verified { background: #dbeafe; color: #1e40af; }
+.status-unusual { background: #fee2e2; color: #991b1b; }
+.status-active { background: #dcfce7; color: #166534; }
+.status-inactive { background: #f3f4f6; color: #6b7280; }
+
+/* =========================
+   MOBILE STACKED LAYOUT
+   ========================= */
+@media (max-width: 768px) {
+    .grid-header {
+        display: none;
+    }
+
+    .grid-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 12px 16px;
+    }
+
+    .grid-row > div {
+        text-align: left !important;
+    }
+
+    .grid-row > div::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 11px;
+        color: var(--grid-muted);
+        margin-bottom: 2px;
+    }
+
+    .grid-input {
+        width: 100%;
+        text-align: left;
+    }
+
+    .group-row {
+        font-size: 14px;
+    }
+}
+
+/* =========================
+   STATS GRID (summary cards)
+   ========================= */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 1rem;
+}
+
+.stats-grid .stat-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.stats-grid .stat-number {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 4px;
+}
+
+.stats-grid .stat-label {
+    font-size: 0.75rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+@media (max-width: 768px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* =========================
+   PAGE-SPECIFIC GRID LAYOUTS
+   ========================= */
+
+/* Accounting - Billings */
+.billings-grid {
+    grid-template-columns: 155px 100px 1fr 60px 130px 100px 120px 70px 90px;
+}
+
+/* Accounting - Collections */
+.collections-grid {
+    grid-template-columns: 100px 100px 1fr 130px 140px 100px 100px 80px 70px;
+}
+
+/* Payment Particulars Grid */
+.payment-particulars-grid {
+    grid-template-columns: 100px 1fr 1fr 100px 80px;
+}
+
+/* On Hold Causes Grid */
+.on-hold-causes-grid {
+    grid-template-columns: 100px 1fr 90px 80px;
+}
+
+/* Developer Grid */
+.developer-grid {
+    grid-template-columns: 120px 1fr 100px 90px 80px;
+}
+
+/* Grid footer (totals row below grid-body) */
+.grid-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 2rem;
+    padding: 12px 16px;
+    border-top: 2px solid var(--grid-border);
+    font-size: 0.875rem;
+}
+
+/* =========================
+   PAGINATION BAR
+   ========================= */
+.pagination-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 12px 16px;
+    border-top: 1px solid var(--grid-border);
+    background: var(--grid-header-bg);
+}
+
+.page-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: white;
+    color: #374151;
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.page-btn:hover:not(:disabled) {
+    background: #f3f4f6;
+    border-color: #9ca3af;
+}
+
+.page-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.page-info {
+    font-size: 0.8rem;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+/* =========================
+   PAGE-SCROLL PANEL VARIANT
+   (no inner scroll — avoids scrollbar width compensation issues)
+   ========================= */
+.panel-page-scroll .grid-header {
+    padding-right: 16px; /* Same as left — no scrollbar offset needed */
+}
+
+.panel-page-scroll .grid-body {
+    max-height: none;
+    overflow-y: visible;
+}
+
+/* =========================
+   PRINT RULES
+   ========================= */
+
+/* Remove browser-generated headers/footers (page title, URL, date, page number) */
+@page {
+    margin: 0.5in;
+    size: portrait;
+}
+
+@media print {
+    .panel {
+        border: none;
+        border-radius: 0;
+    }
+
+    /* Strip card chrome so only the grid prints */
+    .card {
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+    }
+
+    .panel {
+        border-radius: 0 !important;
+    }
+
+    .grid-input {
+        border: none;
+        padding: 0;
+        background: transparent;
+    }
+
+    /* Compact rows for print — more rows per page */
+    .grid-header {
+        display: grid !important; /* Override mobile breakpoint that hides the header */
+        padding: 5px 10px !important; /* !important overrides .panel-page-scroll specificity */
+        font-size: 0.65rem;
+    }
+
+    .grid-row {
+        padding: 4px 10px;
+        font-size: 0.75rem;
+    }
+
+    .grid-row,
+    .grid-header,
+    .group-row {
+        page-break-inside: avoid;
+    }
+
+    /* Hide mobile data-labels (in case browser triggers narrow-viewport rules) */
+    .grid-row > div::before {
+        display: none !important;
+    }
+
+    /* Restore text alignment — mobile breakpoint fires in print (paper width < 768px)
+       and its .grid-row > div { text-align: left !important } overrides .right/.center.
+       Use higher specificity to win back correct alignment. */
+    .grid-row > div.right  { text-align: right !important; }
+    .grid-row > div.center { text-align: center !important; }
+
+    /* Print header block */
+    .print-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 0.75rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #000;
+    }
+
+    .print-logo {
+        height: 52px;
+        width: auto;
+        flex-shrink: 0;
+    }
+
+    .print-report-title {
+        padding-left: 1rem;
+    }
+
+    .print-header h2 {
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin: 0 0 2px;
+    }
+
+    .print-header p {
+        font-size: 0.72rem;
+        color: #555;
+        margin: 0;
+    }
+
+    /* Billings grid — print shows 6 cols only:
+       BILL# | CIC | CUSTOMER NAME | AMOUNT DUE | STATUS | OR#
+       Hidden: VLG (col 4), BILLING PERIOD (col 5), DUE DATE (col 7) — due date moves to header meta */
+    .billings-grid {
+        grid-template-columns: 80px 92px 1fr 82px 50px 66px;
+        gap: 0 5px;
+    }
+
+    .billings-grid > :nth-child(4),
+    .billings-grid > :nth-child(5),
+    .billings-grid > :nth-child(7) {
+        display: none !important;
+    }
+
+    /* Prevent fixed columns from overflowing; let customer name (col 3) wrap naturally */
+    .billings-grid > div {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .billings-grid > :nth-child(3) {
+        white-space: normal;
+        overflow: visible;
+    }
+
+    /* Slightly smaller mono font so bill numbers fit in narrower column */
+    .billings-grid .mono {
+        font-size: 0.6rem;
+    }
+}

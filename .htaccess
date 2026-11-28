@@ -1,0 +1,26 @@
+# Disable directory browsing
+Options -Indexes
+
+# Enable mod_rewrite
+RewriteEngine On
+
+# Fix Apache's directory trailing-slash redirect when accessed via tunnel/proxy.
+# Apache's built-in mod_dir redirect uses ServerName (localhost), breaking external access.
+# This rule intercepts it first and uses the incoming Host header instead.
+RewriteCond %{HTTP_HOST} !^localhost$
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI}/ [R=301,L]
+
+# Redirect to HTTPS (optional, comment out if using HTTP only)
+# TEMPORARILY DISABLED to test POST issue
+# RewriteCond %{HTTPS} !=on
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=307]
+
+# Remove .php extension (optional) - TEMPORARILY DISABLED
+# RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteCond %{REQUEST_FILENAME} !-f
+# RewriteRule ^(.+?)/?$ $1.php [L]
+
+# Custom 404 - Allow subdirectories to handle their own routing
+# ErrorDocument 404 /index.php

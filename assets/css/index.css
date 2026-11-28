@@ -1,0 +1,146 @@
+/* 
+ * First Streamline Water Works - Main CSS Index
+ * Component-based CSS Architecture
+ * 
+ * Import order follows CSS specificity cascade:
+ * 1. Base/Foundation files (reset, typography, utilities)
+ * 2. Layout files (grid, header, dashboard)
+ * 3. Component files (reusable UI components)
+ * 4. Page-specific files (unique to specific pages)
+ */
+
+/* ===========================================
+   BASE / FOUNDATION STYLES
+   ========================================== */
+
+/* THEME SYSTEM - CSS Custom Properties */
+@import url('./theme-variables.css');
+
+/* DYNAMIC THEME CSS - Auto-generated from user settings */
+@import url('./theme-generated.css');
+
+/* CSS Reset and normalization */
+@import url('./base/reset.css');
+
+/* Typography scale and text utilities */
+@import url('./base/typography.css');
+
+/* Utility classes for spacing, display, etc. */
+@import url('./base/utilities.css');
+
+/* ===========================================
+   LAYOUT STYLES
+   ========================================== */
+
+/* Grid system and layout utilities */
+@import url('./layout/grid.css');
+
+/* Header and navigation layout */
+@import url('./layout/header.css');
+
+/* Dashboard layout and content area */
+@import url('./layout/dashboard.css');
+
+/* ===========================================
+   COMPONENT STYLES
+   ========================================== */
+
+/* Button components and variants */
+@import url('./components/buttons.css');
+
+/* Card components and layouts */
+@import url('./components/cards.css');
+
+/* Table components and data display */
+@import url('./components/tables.css');
+
+/* Form components and input styles */
+@import url('./components/forms.css');
+
+/* Badge and status indicators */
+@import url('./components/badges.css');
+
+/* Empty state components */
+@import url('./components/empty-states.css');
+
+/* Placeholder and skeleton components */
+@import url('./components/placeholders.css');
+
+/* CRUD forms standardized styling - CRITICAL for button consistency */
+@import url('./components/crud-forms.css');
+
+/* CSS Grid table component - MANDATORY for all data lists */
+@import url('./components/grid-table.css');
+
+/* Shared print area styles for all report pages */
+@import url('./components/print.css');
+
+/* ===========================================
+   PAGE-SPECIFIC STYLES
+   ========================================== */
+
+/* Login page specific styles */
+@import url('./pages/login.css');
+
+/* Customer management page styles */
+@import url('./pages/customers.css');
+
+/* Customer search interface styles */
+@import url('./pages/customer-search.css');
+
+/* Customer form interface styles */
+@import url('./pages/customer-form.css');
+
+/* Reports page styles */
+@import url('./pages/reports.css');
+
+/* Billing page styles */
+@import url('./pages/billing.css');
+
+/* Utilities page styles */
+@import url('./pages/utilities-page.css');
+
+/* Libraries module styles (all library pages) */
+@import url('./pages/libraries.css');
+
+/* ===========================================
+   GLOBAL OVERRIDES AND FIXES
+   ========================================== */
+
+/* Ensure consistent box-sizing */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* Print styles */
+@media print {
+    /* Hide navigation and non-essential elements */
+    .header,
+    .nav-menu,
+    .user-section,
+    .sidebar,
+    .btn,
+    .action-btn {
+        display: none !important;
+    }
+    
+    /* Adjust content for print */
+    .content {
+        margin-top: 0 !important;
+        padding: 1rem !important;
+    }
+    
+    /* Ensure good contrast for printing */
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    
+    /* Remove shadows and borders that don't print well */
+    .card,
+    .table-container,
+    .billing-invoice {
+        box-shadow: none !important;
+        border: 1px solid #000 !important;
+    }
+}

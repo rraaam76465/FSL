@@ -1,0 +1,6 @@
+# Core Directory
+# Future: Core system classes and utilities
+# - Database.php (PDO wrapper)
+# - Auth.php (authentication class)
+# - Validator.php (input validation)
+# - Session.php (session management)

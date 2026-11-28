@@ -1,0 +1,19 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+config.local.php
+
+# Customer data and generated masterlist imports
+/uploads/
+/setup/masterlist_import.sql
+/docs/*.xls
+/docs/*.xlsx
+
+# Local dependencies and editor files
+/node_modules/
+.vscode/
+.idea/
+*.log
+*.tmp
+*.bak

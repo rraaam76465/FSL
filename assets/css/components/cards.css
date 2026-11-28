@@ -1,0 +1,164 @@
+/* Card Components */
+
+.card {
+    background: var(--color-card, white);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--color-border-default, #e2e8f0);
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+}
+
+.card-sm {
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.card-lg {
+    padding: 3rem;
+    border-radius: 16px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0;
+}
+
+.card-subtitle {
+    font-size: 0.875rem;
+    color: #64748b;
+    margin: 0.25rem 0 0 0;
+}
+
+.card-body {
+    padding: 0;
+}
+
+.card-footer {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+/* Table Header (legacy support) */
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.table-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+/* Card Variants */
+.card-bordered {
+    border: 2px solid #e2e8f0;
+}
+
+.card-shadow-none {
+    box-shadow: none;
+}
+
+.card-shadow-lg {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.card-shadow-xl {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Interactive Cards */
+.card-hover {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* Status Cards */
+.card-success {
+    border-left: 4px solid #10b981;
+}
+
+.card-warning {
+    border-left: 4px solid #f59e0b;
+}
+
+.card-danger {
+    border-left: 4px solid #ef4444;
+}
+
+.card-info {
+    border-left: 4px solid #06b6d4;
+}
+
+/* Compact Card */
+.card-compact {
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.card-compact .card-header {
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+}
+
+.card-compact .card-footer {
+    margin-top: 1rem;
+    padding-top: 0.5rem;
+}
+
+/* Full Height Card */
+.card-full-height {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-full-height .card-body {
+    flex: 1;
+}
+
+/* Card Grid */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Responsive Cards */
+@media (max-width: 768px) {
+    .card {
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .card-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}

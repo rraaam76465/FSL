@@ -1,0 +1,153 @@
+/* ============================================================
+   SHARED REPORT PRINT STYLES
+   All report pages with #print-area use these styles.
+   Each view adds its own @media print to hide screen elements.
+   ============================================================ */
+
+#print-area {
+    display: none;
+    font-family: Arial, sans-serif;
+    font-size: 11pt;
+    color: #000;
+}
+
+#print-area .rpt-header {
+    text-align: center;
+    margin-bottom: 12pt;
+    border-bottom: 2pt solid #000;
+    padding-bottom: 8pt;
+}
+
+#print-area .rpt-company {
+    font-size: 14pt;
+    font-weight: 700;
+    margin: 0;
+}
+
+#print-area .rpt-title {
+    font-size: 13pt;
+    font-weight: 700;
+    margin: 8pt 0 2pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5pt;
+}
+
+#print-area .rpt-meta {
+    font-size: 9pt;
+    color: #444;
+    margin: 0;
+}
+
+#print-area .rpt-stats {
+    display: flex;
+    gap: 24pt;
+    margin: 8pt 0;
+    font-size: 10pt;
+    flex-wrap: wrap;
+}
+
+#print-area .rpt-stats span strong {
+    font-size: 11pt;
+}
+
+#print-area table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6pt;
+    font-size: 8.5pt;
+}
+
+#print-area table th {
+    background: #1e3a5f;
+    color: #fff;
+    padding: 3pt 7pt;
+    text-align: left;
+    font-weight: 600;
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+#print-area table th.right,
+#print-area table td.right { text-align: right; }
+#print-area table th.center,
+#print-area table td.center { text-align: center; }
+
+#print-area table td {
+    padding: 2.5pt 7pt;
+    border-bottom: 0.5pt solid #ddd;
+    vertical-align: top;
+}
+
+#print-area table tbody tr:nth-child(even) td {
+    background: #f5f5f5;
+}
+
+#print-area table tfoot td {
+    font-weight: 700;
+    border-top: 1.5pt solid #000;
+    border-bottom: 1.5pt solid #000;
+    padding: 3pt 7pt;
+}
+
+#print-area .rpt-section-title {
+    font-size: 10pt;
+    font-weight: 700;
+    margin: 12pt 0 4pt;
+    text-transform: uppercase;
+    border-bottom: 1pt solid #999;
+    padding-bottom: 3pt;
+}
+
+#print-area .rpt-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16pt;
+    margin-top: 12pt;
+}
+
+#print-area .rpt-info-box {
+    border: 0.5pt solid #ccc;
+    border-radius: 4pt;
+    padding: 8pt 10pt;
+}
+
+#print-area .rpt-info-box h4 {
+    margin: 0 0 6pt;
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    color: #555;
+    border-bottom: 0.5pt solid #ddd;
+    padding-bottom: 3pt;
+}
+
+#print-area .rpt-info-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5pt;
+    padding: 2pt 0;
+    border-bottom: 0.3pt solid #eee;
+}
+
+#print-area .rpt-info-row:last-child { border-bottom: none; }
+
+#print-area .rpt-footer {
+    margin-top: 16pt;
+    font-size: 8.5pt;
+    color: #555;
+    border-top: 0.5pt solid #ccc;
+    padding-top: 5pt;
+    display: flex;
+    justify-content: space-between;
+}
+
+#print-area .or-strike {
+    text-decoration: line-through;
+    color: #c00;
+    font-family: monospace;
+}
+
+@media print {
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #print-area { display: block !important; }
+}

@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Streamline — Role Access Reference</title>
+    <style>
+        :root {
+            --bg:         #0f172a;
+            --surface:    #1e293b;
+            --surface2:   #263347;
+            --border:     #334155;
+            --text:       #e2e8f0;
+            --muted:      #94a3b8;
+            --blue:       #60a5fa;
+            --green:      #4ade80;
+            --amber:      #fbbf24;
+            --red:        #f87171;
+            --purple:     #c084fc;
+            --teal:       #2dd4bf;
+            --orange:     #fb923c;
+            --indigo:     #818cf8;
+            --cyan:       #22d3ee;
+
+            /* Role accent colors */
+            --r-admin:      #60a5fa;
+            --r-manager:    #818cf8;
+            --r-billing:    #c084fc;
+            --r-encoder:    #4ade80;
+            --r-cashier:    #2dd4bf;
+            --r-tech:       #fb923c;
+            --r-accounting: #22d3ee;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 40px 24px;
+            line-height: 1.5;
+        }
+        .page { max-width: 1200px; margin: 0 auto; }
+
+        /* ── Header ── */
+        header { margin-bottom: 48px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+        header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 4px; }
+        header p  { color: var(--muted); font-size: 0.85rem; }
+
+        /* ── Section headings ── */
+        h2 {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--blue);
+            margin: 52px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+        h3 { font-size: 1rem; font-weight: 600; margin: 28px 0 10px; }
+
+        /* ── Role overview cards ── */
+        .role-cards {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .role-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 12px;
+            cursor: pointer;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .role-card:hover { background: var(--surface2); }
+        .role-card.active { border-color: var(--accent); background: var(--surface2); }
+        .role-card .rc-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            margin-bottom: 8px;
+        }
+        .role-card .rc-name {
+            font-weight: 700;
+            font-size: 0.82rem;
+            margin-bottom: 2px;
+            color: var(--accent);
+        }
+        .role-card .rc-dept {
+            font-size: 0.72rem;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+        .role-card .rc-level {
+            font-size: 0.68rem;
+            background: rgba(255,255,255,0.06);
+            border-radius: 3px;
+            padding: 2px 6px;
+            color: var(--muted);
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .role-card .rc-aliases {
+            font-size: 0.68rem;
+            color: var(--muted);
+            font-style: italic;
+        }
+        .role-card .rc-aliases code {
+            font-style: normal;
+            background: rgba(255,255,255,0.08);
+            padding: 1px 4px;
+            border-radius: 3px;
+            font-size: 0.65rem;
+        }
+
+        /* ── Permission Matrix ── */
+        .matrix-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+        .matrix {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            min-width: 860px;
+        }
+        .matrix thead th {
+            padding: 10px 8px;
+            text-align: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            border-bottom: 2px solid var(--border);
+            white-space: nowrap;
+            position: sticky;
+            top: 0;
+            background: #17233a;
+            z-index: 2;
+        }
+        .matrix thead th.col-module {
+            text-align: left;
+            padding-left: 14px;
+            width: 200px;
+            color: var(--muted);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .matrix thead th.col-slug {
+            text-align: left;
+            padding-left: 10px;
+            width: 140px;
+            color: var(--muted);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .matrix tbody td {
+            padding: 7px 8px;
+            border-bottom: 1px solid rgba(51,65,85,0.4);
+            text-align: center;
+            vertical-align: middle;
+        }
+        .matrix tbody td.mod-name {
+            text-align: left;
+            padding-left: 14px;
+            font-size: 0.8rem;
+            color: var(--text);
+        }
+        .matrix tbody td.mod-slug {
+            text-align: left;
+            padding-left: 10px;
+        }
+        .matrix tbody td.mod-slug code {
+            font-size: 0.7rem;
+            color: var(--muted);
+            background: rgba(255,255,255,0.06);
+            padding: 1px 5px;
+            border-radius: 3px;
+        }
+        .matrix tr.group-row td {
+            background: rgba(30,41,59,0.8);
+            color: var(--muted);
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 10px 14px 5px;
+            border-top: 1px solid var(--border);
+            text-align: left;
+            border-bottom: none;
+        }
+        .matrix tbody tr:not(.group-row):hover td { background: rgba(255,255,255,0.015); }
+
+        /* Role column highlight — toggled by JS */
+        .matrix thead th.hl,
+        .matrix tbody td.hl { background: rgba(255,255,255,0.04); }
+
+        /* Access level cells */
+        .ac {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 3px 7px;
+            white-space: nowrap;
+            min-width: 46px;
+            letter-spacing: 0.02em;
+        }
+        .ac-full    { background: rgba(74,222,128,0.12);  color: #4ade80; border: 1px solid rgba(74,222,128,0.25); }
+        .ac-partial { background: rgba(251,191,36,0.12);  color: #fbbf24; border: 1px solid rgba(251,191,36,0.25); }
+        .ac-view    { background: rgba(96,165,250,0.12);  color: #60a5fa; border: 1px solid rgba(96,165,250,0.25); }
+        .ac-none    { background: transparent; color: rgba(148,163,184,0.35); border: 1px solid transparent; font-weight: 400; }
+
+        /* ── Legend ── */
+        .legend {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            font-size: 0.78rem;
+            color: var(--muted);
+            align-items: center;
+        }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+
+        /* ── Role detail sections ── */
+        .role-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 8px;
+        }
+        .role-detail {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .role-detail-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .role-detail-head .rd-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .role-detail-head .rd-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .role-detail-head .rd-dept {
+            font-size: 0.72rem;
+            color: var(--muted);
+            margin-left: auto;
+        }
+        .role-detail-body { padding: 14px 16px; }
+        .role-detail-body ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .role-detail-body ul li {
+            font-size: 0.8rem;
+            color: var(--muted);
+            padding-left: 16px;
+            position: relative;
+        }
+        .role-detail-body ul li::before {
+            content: '›';
+            position: absolute;
+            left: 0;
+            color: var(--border);
+            font-weight: 700;
+        }
+        .role-detail-body ul li strong { color: var(--text); }
+        .role-detail-sub {
+            font-size: 0.72rem;
+            color: var(--muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin: 12px 0 5px;
+        }
+        .role-detail-body .dash-note {
+            margin-top: 10px;
+            padding: 8px 10px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 5px;
+            font-size: 0.75rem;
+            color: var(--muted);
+            border-left: 2px solid var(--border);
+        }
+        .role-detail-body .dash-note strong { color: var(--text); display: block; margin-bottom: 2px; }
+
+        /* ── Footnotes ── */
+        .footnotes {
+            margin-top: 12px;
+            font-size: 0.75rem;
+            color: var(--muted);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .footnotes span { color: var(--amber); font-weight: 700; margin-right: 4px; }
+
+        /* ── Note callout ── */
+        .note {
+            padding: 10px 14px;
+            margin: 12px 0;
+            font-size: 0.82rem;
+            color: var(--muted);
+            border-radius: 0 4px 4px 0;
+            background: rgba(96,165,250,0.07);
+            border-left: 3px solid var(--blue);
+            line-height: 1.6;
+        }
+        .note code {
+            background: rgba(255,255,255,0.1);
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-size: 0.78rem;
+            color: var(--text);
+            font-family: monospace;
+        }
+
+        @media (max-width: 900px) {
+            .role-cards { grid-template-columns: repeat(2, 1fr); }
+            .role-detail-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+<!-- ═══════════════════ HEADER ════════════════════════════════════ -->
+<header>
+    <h1>First Streamline Water Works — Role Access Reference</h1>
+    <p>Development reference &nbsp;·&nbsp; Updated 2026-05-13 &nbsp;·&nbsp; Click a role header in the matrix to highlight its column</p>
+</header>
+
+
+<!-- ═══════════════════ 1. ROLE OVERVIEW ════════════════════════ -->
+<h2>Role Overview</h2>
+
+<div class="role-cards">
+
+    <div class="role-card" style="--accent:var(--r-admin)">
+        <div class="rc-dot"></div>
+        <div class="rc-name">Admin</div>
+        <div class="rc-dept">IT / System</div>
+        <div class="rc-level">Level 5 — Highest</div>
+        <div>Full system access including user deletion and developer settings.</div>
+        <div class="rc-aliases" style="margin-top:6px;">Also: <code>system_admin</code></div>
+    </div>
+
+    <div class="role-card" style="--accent:var(--r-manager)">
+        <div class="rc-dot"></div>
+        <div class="rc-name">Manager</div>
+        <div class="rc-dept">Management</div>
+        <div class="rc-level">Level 4</div>
+        <div>Full operational access. Cannot delete users or open developer settings.</div>
+        <div class="rc-aliases" style="margin-top:6px;">Also: <code>office_manager</code></div>
+    </div>
+
+    <div class="role-card" style="--accent:var(--r-billing)">
+        <div class="rc-dot"></div>
+        <div class="rc-name">Billing</div>
+        <div class="rc-dept">Commercial — Billing</div>
+        <div class="rc-level">Level 3</div>
+        <div>Billing workflow owner: prepare, verify, generate, disconnect. All reports and inquiries.</div>
+    </div>
+
+    <div class="role-card" style="--accent:var(--r-encoder)">
+        <div class="rc-dot"></div>
+        <div class="rc-name">Encoder</div>
+        <div class="rc-dept">Operations (Office)</div>
+        <div class="rc-level">Level 2</div>
+        <div>Enters meter readings only. Office-based. Cannot verify or generate bills.</div>
+        <div class="rc-aliases" style="margin-top:6px;">Also: <code>reader</code>, <code>meter_reader</code></div>
+    </div>
+
+    <div class="role-card" style="--accent:var(--r-cashier)">
+        <div class="rc-dot"></div>
+        <div class="rc-name">Cashier</div>
+        <div class="rc-dept">Commercial — Collection</div>
+        <div class="rc-level">Level 1</div>
+        <div>Accepts payments (bills + walk-in), cancels ORs. All inquiries for customer reference.</div>
+    </div>
+
+    <div class="role-card" style="--accent:var(--r-tech)">
+        <div class="rc-dot"></div>
+        <div class="rc-name">Technician</div>
+        <div class="rc-dept">Field Operations</div>
+        <div class="rc-level">Level 1</div>
+        <div>Executes field job orders. Looks up customer addresses on-site. No office modules.</div>
+    </div>
+
+    <div class="role-card" style="--accent:var(--r-accounting)">
+        <div class="rc-dot"></div>
+        <div class="rc-name">Accounting</div>
+        <div class="rc-dept">Finance</div>
+        <div class="rc-level">Level 3</div>
+        <div>Verifies bank transfers. Read-only access to all financial reports and inquiries.</div>
+    </div>
+
+</div>
+
+
+<!-- ═══════════════════ 2. PERMISSION MATRIX ════════════════════ -->
+<h2>Permission Matrix</h2>
+
+<div class="legend">
+    <span style="color:var(--muted);font-size:0.78rem;font-weight:600;">Legend:</span>
+    <div class="legend-item"><span class="ac ac-full">✓ Full</span> Complete access to all features on this page</div>
+    <div class="legend-item"><span class="ac ac-partial">◑ Partial</span> Limited — see footnotes</div>
+    <div class="legend-item"><span class="ac ac-view">👁 View</span> Read-only, no actions</div>
+    <div class="legend-item"><span class="ac ac-none">— None</span> Not accessible / not in nav</div>
+</div>
+
+<div class="matrix-wrap">
+<table class="matrix" id="matrix">
+    <thead>
+        <tr>
+            <th class="col-module">Module / Page</th>
+            <th class="col-slug">?page=</th>
+            <th data-role="admin"      style="color:var(--r-admin)">Admin</th>
+            <th data-role="manager"    style="color:var(--r-manager)">Manager</th>
+            <th data-role="billing"    style="color:var(--r-billing)">Billing</th>
+            <th data-role="encoder"    style="color:var(--r-encoder)">Encoder</th>
+            <th data-role="cashier"    style="color:var(--r-cashier)">Cashier</th>
+            <th data-role="tech"       style="color:var(--r-tech)">Technician</th>
+            <th data-role="accounting" style="color:var(--r-accounting)">Accounting</th>
+        </tr>
+    </thead>
+    <tbody>
+
+        <!-- ── Dashboard ── -->
+        <tr class="group-row"><td colspan="9">Dashboard</td></tr>
+        <tr>
+            <td class="mod-name">Dashboard</td>
+            <td class="mod-slug"><code>dashboard</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+        </tr>
+
+        <!-- ── Accounts ── -->
+        <tr class="group-row"><td colspan="9">Accounts</td></tr>
+        <tr>
+            <td class="mod-name">Account Search</td>
+            <td class="mod-slug"><code>customers</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">List &amp; Export</td>
+            <td class="mod-slug"><code>customers-list</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+        </tr>
+
+        <!-- ── Transactions ── -->
+        <tr class="group-row"><td colspan="9">Transactions</td></tr>
+        <tr>
+            <td class="mod-name">Prepare Billing</td>
+            <td class="mod-slug"><code>prepare-billing</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-view">👁 View</span> <sup title="Encoder can see the route list but cannot create or manage billing periods">①</sup></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Encoding</td>
+            <td class="mod-slug"><code>encoding</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Verification</td>
+            <td class="mod-slug"><code>verification</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Bill Generation</td>
+            <td class="mod-slug"><code>billing</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Payments</td>
+            <td class="mod-slug"><code>payments</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Cancel O.R.</td>
+            <td class="mod-slug"><code>cancel-or</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Bank Transfers</td>
+            <td class="mod-slug"><code>bank-transfers</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-partial">◑ Submit</span> <sup title="Billing submits online payment receipts — cannot verify">②</sup></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-partial">◑ Verify</span> <sup title="Accounting verifies or rejects submitted receipts — cannot submit">②</sup></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Job Orders</td>
+            <td class="mod-slug"><code>job-orders</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-partial">◑ Own JOs</span> <sup title="Technician sees only their assigned JOs and can start / complete them">③</sup></td>
+            <td><span class="ac ac-none">— None</span></td>
+        </tr>
+
+        <!-- ── Inquiries ── -->
+        <tr class="group-row"><td colspan="9">Inquiries (all roles)</td></tr>
+        <tr>
+            <td class="mod-name">Account History</td>
+            <td class="mod-slug"><code>account-history</code></td>
+            <td><span class="ac ac-full">✓ Full</span> <sup title="Admin can also Place On Hold and Lift Hold from this page">④</sup></td>
+            <td><span class="ac ac-full">✓ Full</span> <sup title="Manager can also Place On Hold and Lift Hold from this page">④</sup></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">On-Hold Accounts</td>
+            <td class="mod-slug"><code>on-hold-accounts</code></td>
+            <td><span class="ac ac-full">✓ Full</span> <sup title="Admin can Lift Hold directly from this list">⑤</sup></td>
+            <td><span class="ac ac-full">✓ Full</span> <sup title="Manager can Lift Hold directly from this list">⑤</sup></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">On-Hold Bills</td>
+            <td class="mod-slug"><code>on-hold-bills</code></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Find O.R. / Invoice</td>
+            <td class="mod-slug"><code>find-or</code></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">O.R. Checker</td>
+            <td class="mod-slug"><code>or-checker</code></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+        </tr>
+
+        <!-- ── Reports ── -->
+        <tr class="group-row"><td colspan="9">Reports (admin · manager · billing · accounting)</td></tr>
+        <tr>
+            <td class="mod-name">Cancelled O.R.</td>
+            <td class="mod-slug"><code>cancelled-or</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Disconnection List</td>
+            <td class="mod-slug"><code>disconnection-list</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Disconnection Letter</td>
+            <td class="mod-slug"><code>disconnection-letter</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-view">👁 View</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Collection</td>
+            <td class="mod-slug"><code>collection</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Collectables</td>
+            <td class="mod-slug"><code>collectables</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Collectables by Date</td>
+            <td class="mod-slug"><code>collectables-by-date</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Advance Payment</td>
+            <td class="mod-slug"><code>advance-payment</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Cubic Meter Used</td>
+            <td class="mod-slug"><code>cubic-meter-used</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Monthly Summary</td>
+            <td class="mod-slug"><code>monthly-summary</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Billings (SOA list)</td>
+            <td class="mod-slug"><code>billings</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-full">✓ Full</span> <sup title="Accounting has Billings as a dedicated nav item">⑥</sup></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Collections (daily)</td>
+            <td class="mod-slug"><code>collections</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-full">✓ Full</span> <sup title="Accounting has Collections as a dedicated nav item">⑥</sup></td>
+        </tr>
+
+        <!-- ── Utilities ── -->
+        <tr class="group-row"><td colspan="9">Utilities (admin · manager)</td></tr>
+        <tr>
+            <td class="mod-name">User Access</td>
+            <td class="mod-slug"><code>user-access</code></td>
+            <td><span class="ac ac-full">✓ Full</span> <sup title="Admin can delete users. Manager cannot.">⑦</sup></td>
+            <td><span class="ac ac-partial">◑ No Delete</span> <sup title="Manager can create, edit, and toggle users but cannot delete">⑦</sup></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Log History</td>
+            <td class="mod-slug"><code>log-history</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Mapping</td>
+            <td class="mod-slug"><code>mapping</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Theme Settings</td>
+            <td class="mod-slug"><code>theme-settings</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Libraries (all)</td>
+            <td class="mod-slug"><code>villages</code> etc.</td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+        </tr>
+        <tr>
+            <td class="mod-name">Developer Settings</td>
+            <td class="mod-slug"><code>developer</code></td>
+            <td><span class="ac ac-full">✓ Full</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+            <td><span class="ac ac-none">— None</span></td>
+        </tr>
+
+    </tbody>
+</table>
+</div>
+
+<div class="footnotes" style="margin-top:10px;">
+    <div><span>①</span> Encoder sees the prepared route list (customer sequence + previous readings) but cannot create billing periods or print the reading sheet.</div>
+    <div><span>②</span> Bank Transfers: billing <em>submits</em> receipts (online payment proof); accounting/admin <em>verifies or rejects</em> them. Both sides use the same page.</div>
+    <div><span>③</span> Technician sees only JOs where <code>assigned_to = their user_id</code>. Actions: open → in_progress (Start Work), in_progress → completed (Complete with notes). Cannot create, assign, close, or cancel.</div>
+    <div><span>④</span> "Place On Hold" and "Lift Hold" buttons appear in the Account History customer info card — admin/manager only.</div>
+    <div><span>⑤</span> "Lift Hold" icon button appears per row in the On-Hold Accounts list — admin/manager only.</div>
+    <div><span>⑥</span> Accounting has dedicated nav items for Billings and Collections (shown instead of the Transactions menu). These pages are accessible to admin/manager via their Reports nav and general routing.</div>
+    <div><span>⑦</span> User delete is intended for admin only. Note: the delete button restriction in user-access.php UI is not yet enforced by a role check in the PHP view — it relies on convention.</div>
+</div>
+
+
+<!-- ═══════════════════ 3. WHAT EACH ROLE CAN DO ════════════════ -->
+<h2>Key Actions per Role</h2>
+
+<div class="role-detail-grid">
+
+    <!-- Admin -->
+    <div class="role-detail">
+        <div class="role-detail-head">
+            <div class="rd-dot" style="background:var(--r-admin)"></div>
+            <div class="rd-title" style="color:var(--r-admin)">Admin / System Admin</div>
+            <div class="rd-dept">IT · Level 5</div>
+        </div>
+        <div class="role-detail-body">
+            <div class="role-detail-sub">Customer Management</div>
+            <ul>
+                <li>Create, edit, deactivate customers — full CRUD</li>
+                <li>Generate CIC numbers and manage contract files</li>
+                <li>Place accounts on hold or lift hold (with cause + notes)</li>
+                <li>Mark accounts as disconnected (permanent or temporary)</li>
+                <li>Export customer list to Excel</li>
+            </ul>
+            <div class="role-detail-sub">Billing &amp; Collections</div>
+            <ul>
+                <li>Create and manage billing periods, print meter reading sheets</li>
+                <li>Enter, verify, and flag meter readings</li>
+                <li>Generate SOAs and print bills</li>
+                <li>Process all payment types (bills, walk-in, service charges)</li>
+                <li>Cancel official receipts with audit trail</li>
+                <li>Verify or reject bank transfer submissions</li>
+            </ul>
+            <div class="role-detail-sub">Field &amp; Operations</div>
+            <ul>
+                <li>Create job orders and assign to technicians</li>
+                <li>Reassign, close (after completed), or cancel any JO</li>
+            </ul>
+            <div class="role-detail-sub">System Administration</div>
+            <ul>
+                <li>Create, edit, deactivate, and <strong>delete</strong> users</li>
+                <li>Manage all Libraries (villages, rate classes, banks, particulars, etc.)</li>
+                <li>Developer settings — company info, developer details</li>
+                <li>Log history — full audit trail of all system activity</li>
+            </ul>
+            <div class="dash-note">
+                <strong>Dashboard shows:</strong>
+                Active customers · Unpaid bills · Today's collections · Open job orders
+                + quick actions: Customers, Billing, Payments, Job Orders, Reports, User Access
+            </div>
+        </div>
+    </div>
+
+    <!-- Manager -->
+    <div class="role-detail">
+        <div class="role-detail-head">
+            <div class="rd-dot" style="background:var(--r-manager)"></div>
+            <div class="rd-title" style="color:var(--r-manager)">Manager / Office Manager</div>
+            <div class="rd-dept">Management · Level 4</div>
+        </div>
+        <div class="role-detail-body">
+            <div class="role-detail-sub">Same as Admin — except:</div>
+            <ul>
+                <li>Cannot <strong>delete</strong> users (can create, edit, toggle active)</li>
+                <li>Cannot access Developer Settings library page</li>
+            </ul>
+            <div class="role-detail-sub">Full access includes:</div>
+            <ul>
+                <li>All billing workflow steps (prepare → encode → verify → bill)</li>
+                <li>Payments and cancel ORs</li>
+                <li>Bank transfer verification</li>
+                <li>Job order management (create, assign, close, cancel)</li>
+                <li>All reports and inquiries</li>
+                <li>All utilities including Libraries and log history</li>
+                <li>Place / lift account holds and disconnections</li>
+            </ul>
+            <div class="dash-note">
+                <strong>Dashboard shows:</strong>
+                Same as Admin — active customers · unpaid bills · today's collections · open JOs
+            </div>
+        </div>
+    </div>
+
+    <!-- Billing -->
+    <div class="role-detail">
+        <div class="role-detail-head">
+            <div class="rd-dot" style="background:var(--r-billing)"></div>
+            <div class="rd-title" style="color:var(--r-billing)">Billing Staff</div>
+            <div class="rd-dept">Commercial — Billing · Level 3</div>
+        </div>
+        <div class="role-detail-body">
+            <div class="role-detail-sub">Billing Workflow</div>
+            <ul>
+                <li>Prepare billing periods and print meter reading sheets</li>
+                <li>Verify submitted meter readings (approve/flag/reject)</li>
+                <li>Generate SOAs (bills) from verified readings</li>
+                <li>Cancel official receipts</li>
+            </ul>
+            <div class="role-detail-sub">Online Payments</div>
+            <ul>
+                <li>Submit bank transfer proof — customer sends receipt, billing uploads it</li>
+                <li>Cannot verify bank transfers (that's accounting's job)</li>
+            </ul>
+            <div class="role-detail-sub">Disconnection Management</div>
+            <ul>
+                <li>Mark overdue accounts as disconnected (permanent or temporary)</li>
+                <li>Generate disconnection letters</li>
+            </ul>
+            <div class="role-detail-sub">Reports &amp; Inquiries</div>
+            <ul>
+                <li>All 9 reports (collection, collectables, monthly summary, etc.)</li>
+                <li>All 5 inquiry pages for customer and OR lookups</li>
+            </ul>
+            <div class="dash-note">
+                <strong>Dashboard shows:</strong>
+                Readings to verify · Unpaid bills · Pending bank transfers · Disconnected accounts
+                + quick actions: Prepare, Verification, Billing, Bank Transfers, Disconnection List, Reports
+            </div>
+        </div>
+    </div>
+
+    <!-- Encoder -->
+    <div class="role-detail">
+        <div class="role-detail-head">
+            <div class="rd-dot" style="background:var(--r-encoder)"></div>
+            <div class="rd-title" style="color:var(--r-encoder)">Encoder (Office)</div>
+            <div class="rd-dept">Operations · Level 2 · Also: reader, meter_reader</div>
+        </div>
+        <div class="role-detail-body">
+            <div class="role-detail-sub">Primary Work</div>
+            <ul>
+                <li>View prepared route list — see assigned customers and previous readings</li>
+                <li>Enter current meter readings for each customer in the active period</li>
+                <li>Flag unusual readings (HIGH consumption flag)</li>
+                <li>Delete and re-submit their own readings before verification</li>
+            </ul>
+            <div class="role-detail-sub">Cannot do:</div>
+            <ul>
+                <li>Cannot create or close billing periods</li>
+                <li>Cannot verify, accept, or flag readings (that's billing's role)</li>
+                <li>Cannot generate bills or process payments</li>
+                <li>Cannot access reports</li>
+            </ul>
+            <div class="role-detail-sub">Reference (all Inquiries)</div>
+            <ul>
+                <li>Account history lookup</li>
+                <li>On-hold accounts and bills</li>
+                <li>Find O.R. / O.R. Checker</li>
+            </ul>
+            <div class="dash-note">
+                <strong>Dashboard shows:</strong>
+                Active billing period name · Customers in route · Readings entered · Remaining
+                + quick actions: View Route, Enter Readings, Account Lookup
+            </div>
+        </div>
+    </div>
+
+    <!-- Cashier -->
+    <div class="role-detail">
+        <div class="role-detail-head">
+            <div class="rd-dot" style="background:var(--r-cashier)"></div>
+            <div class="rd-title" style="color:var(--r-cashier)">Cashier / Teller</div>
+            <div class="rd-dept">Commercial — Collection · Level 1</div>
+        </div>
+        <div class="role-detail-body">
+            <div class="role-detail-sub">Payment Collection</div>
+            <ul>
+                <li><strong>Tab 1 — Bill Payment:</strong> search bill by CIC/name, apply penalty (2%), SC/PWD/WTAX discounts, cheque or advance fields, print OR</li>
+                <li><strong>Tab 2 — Walk-in / Service Charge:</strong> search customer, pick from Particulars (RCN, DCF, etc.), enter amount, create ST bill and pay atomically</li>
+                <li>Reconnection (RCN) payment automatically restores account to active</li>
+                <li>DCF (voluntary disconnect) prompts to mark account disconnected</li>
+            </ul>
+            <div class="role-detail-sub">Receipt Management</div>
+            <ul>
+                <li>Cancel official receipts with reason — creates audit trail entry</li>
+            </ul>
+            <div class="role-detail-sub">Customer Reference</div>
+            <ul>
+                <li>Account search (read-only), account history, on-hold accounts/bills, find OR, OR checker</li>
+            </ul>
+            <div class="role-detail-sub">Cannot do:</div>
+            <ul>
+                <li>No billing workflow, no reports, no user management</li>
+                <li>Cannot edit customer records (view only)</li>
+            </ul>
+            <div class="dash-note">
+                <strong>Dashboard shows:</strong>
+                Payments processed today · Collected today · Cancelled ORs today · Total unpaid bills
+                + quick actions: Process Payment, Cancel O.R., Account History, Find O.R.
+            </div>
+        </div>
+    </div>
+
+    <!-- Technician -->
+    <div class="role-detail">
+        <div class="role-detail-head">
+            <div class="rd-dot" style="background:var(--r-tech)"></div>
+            <div class="rd-title" style="color:var(--r-tech)">Field Technician</div>
+            <div class="rd-dept">Field Operations · Level 1</div>
+        </div>
+        <div class="role-detail-body">
+            <div class="role-detail-sub">Job Orders (own assignments only)</div>
+            <ul>
+                <li>View JOs assigned to them — status, job type, customer address, priority</li>
+                <li><strong>Start Work:</strong> move open → in_progress when arriving on site</li>
+                <li><strong>Complete:</strong> move in_progress → completed with optional completion notes</li>
+                <li>Cannot create, reassign, close, or cancel any JO</li>
+            </ul>
+            <div class="role-detail-sub">On-Site Customer Lookup</div>
+            <ul>
+                <li>Account history — find customer address, connection status, and service details</li>
+                <li>On-hold accounts and bills — check if account has active holds</li>
+                <li>Find O.R. — verify if a customer's payment has been recorded</li>
+            </ul>
+            <div class="role-detail-sub">No access to:</div>
+            <ul>
+                <li>Billing workflow, payments, reports, utilities</li>
+                <li>Customer CRUD (view-only on Account Search)</li>
+            </ul>
+            <div class="dash-note">
+                <strong>Dashboard shows:</strong>
+                Open JOs assigned to me · In-progress JOs · Completed JOs (all-time)
+                + quick actions: My Job Orders, Account Lookup
+            </div>
+        </div>
+    </div>
+
+    <!-- Accounting -->
+    <div class="role-detail">
+        <div class="role-detail-head">
+            <div class="rd-dot" style="background:var(--r-accounting)"></div>
+            <div class="rd-title" style="color:var(--r-accounting)">Accounting Staff</div>
+            <div class="rd-dept">Finance · Level 3</div>
+        </div>
+        <div class="role-detail-body">
+            <div class="role-detail-sub">Bank Transfer Verification</div>
+            <ul>
+                <li>View all pending bank transfer submissions from billing</li>
+                <li><strong>Verify:</strong> confirm payment matches bank records — marks bill as paid</li>
+                <li><strong>Reject:</strong> send back with reason — notifies billing to resubmit</li>
+            </ul>
+            <div class="role-detail-sub">Financial Reports (read-only)</div>
+            <ul>
+                <li>Billings — all generated SOAs by period</li>
+                <li>Collections — daily OR listing and totals</li>
+                <li>Collection report, Collectables, Collectables by Date</li>
+                <li>Advance payments, Cubic Meter Used, Monthly Summary</li>
+                <li>Cancelled ORs report</li>
+            </ul>
+            <div class="role-detail-sub">Inquiries (read-only)</div>
+            <ul>
+                <li>Account history, on-hold accounts/bills, find OR, OR checker</li>
+            </ul>
+            <div class="role-detail-sub">No access to:</div>
+            <ul>
+                <li>Billing workflow (prepare, encode, verify readings, generate bills)</li>
+                <li>Payments (cashier window)</li>
+                <li>Job Orders, Utilities, customer management</li>
+            </ul>
+            <div class="dash-note">
+                <strong>Dashboard shows:</strong>
+                Today's collections · This month's collections · Unpaid bills · Cancelled ORs this month
+                + quick actions: Bank Transfers, Billings, Collections, Monthly Summary
+            </div>
+        </div>
+    </div>
+
+</div><!-- .role-detail-grid -->
+
+
+<!-- ═══════════════════ 4. NOTES ════════════════════════════════ -->
+<h2>Notes &amp; Aliases</h2>
+
+<div class="note">
+    <strong>Role aliases</strong> — the system normalizes legacy role names at runtime:<br>
+    <code>system_admin</code> → treated as <code>admin</code> &nbsp;·&nbsp;
+    <code>office_manager</code> → treated as <code>manager</code> &nbsp;·&nbsp;
+    <code>reader</code> / <code>meter_reader</code> → treated as <code>encoder</code><br>
+    Existing users with these role values continue to work without DB migration.
+</div>
+
+<div class="note" style="margin-top:10px;">
+    <strong>Accounting nav structure</strong> is different from other roles. Instead of the Transactions menu, accounting sees two dedicated top-level nav items: <code>Billings</code> and <code>Collections</code>. The Transactions dropdown is still present (contains Bank Transfers and Job Orders entries for accounting users).
+</div>
+
+<div class="note" style="margin-top:10px;">
+    <strong>Separation of duties</strong> — key design principle:<br>
+    Encoder enters readings → Billing staff verifies them (never the same person).<br>
+    Billing submits bank transfer receipts → Accounting verifies them (never the same person).<br>
+    This mirrors BIR and internal audit requirements.
+</div>
+
+<div class="note" style="margin-top:10px;">
+    <strong>Inquiry pages are open to all roles</strong> — intentional. Every staff member may need to look up a customer. The technician uses Account History to find service addresses in the field. The cashier uses Find O.R. to confirm a payment before cancelling.
+</div>
+
+</div><!-- .page -->
+
+<script>
+(function () {
+    var matrix = document.getElementById('matrix');
+    var headers = matrix.querySelectorAll('thead th[data-role]');
+    var allCells = matrix.querySelectorAll('td, th');
+    var activeCol = null;
+
+    headers.forEach(function (th, idx) {
+        var colIdx = idx + 3; // first 2 cols are module + slug, headers start at index 2
+        th.style.cursor = 'pointer';
+        th.title = 'Click to highlight this column';
+
+        th.addEventListener('click', function () {
+            // remove all highlights
+            allCells.forEach(function (c) { c.classList.remove('hl'); });
+
+            if (activeCol === colIdx) {
+                // toggle off
+                activeCol = null;
+                return;
+            }
+            activeCol = colIdx;
+
+            // highlight header
+            th.classList.add('hl');
+
+            // highlight all body cells in this column
+            var rows = matrix.querySelectorAll('tbody tr:not(.group-row)');
+            rows.forEach(function (row) {
+                var cells = row.querySelectorAll('td');
+                if (cells[colIdx]) cells[colIdx].classList.add('hl');
+            });
+        });
+    });
+
+    // Also make role cards highlight the matching column
+    document.querySelectorAll('.role-card').forEach(function (card, i) {
+        card.addEventListener('click', function () {
+            var th = headers[i];
+            if (th) th.click();
+        });
+    });
+})();
+</script>
+</body>
+</html>

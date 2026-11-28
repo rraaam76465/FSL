@@ -1,0 +1,318 @@
+/* Empty State Components */
+
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: #64748b;
+    background: white;
+}
+
+.empty-state-sm {
+    padding: 2rem;
+}
+
+.empty-state-lg {
+    padding: 4rem;
+}
+
+.empty-state-transparent {
+    background: transparent;
+    border: none;
+}
+
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+    color: #94a3b8;
+}
+
+.empty-state-icon {
+    font-size: 3rem;
+    color: #3b82f6;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.empty-state-icon-sm {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+}
+
+.empty-state-icon-lg {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+}
+
+.empty-state-title {
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.empty-state-title-sm {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.empty-state-title-lg {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.empty-state-text {
+    color: #64748b;
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.empty-state-text-sm {
+    font-size: 0.8rem;
+}
+
+.empty-state-text-lg {
+    font-size: 1rem;
+}
+
+.empty-state-help {
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+    color: #64748b;
+}
+
+.empty-state-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.empty-state-actions-sm {
+    margin-top: 1rem;
+}
+
+.empty-state-actions-lg {
+    margin-top: 2rem;
+}
+
+/* Empty State Variants */
+.empty-state-search {
+    background: #f8fafc;
+    border: 2px dashed #cbd5e1;
+}
+
+.empty-state-search .empty-state-icon {
+    color: #64748b;
+}
+
+.empty-state-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
+.empty-state-error .empty-state-icon {
+    color: #ef4444;
+}
+
+.empty-state-warning {
+    background: #fefce8;
+    border: 1px solid #fef3c7;
+}
+
+.empty-state-warning .empty-state-icon {
+    color: #f59e0b;
+}
+
+.empty-state-success {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+}
+
+.empty-state-success .empty-state-icon {
+    color: #10b981;
+}
+
+.empty-state-info {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+}
+
+.empty-state-info .empty-state-icon {
+    color: #3b82f6;
+}
+
+/* No Data States */
+.no-data {
+    text-align: center;
+    padding: 2rem;
+    color: #64748b;
+}
+
+.no-data-icon {
+    font-size: 2.5rem;
+    color: #94a3b8;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.no-data-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.no-data-text {
+    font-size: 0.875rem;
+    color: #64748b;
+    margin: 0;
+}
+
+/* Loading Empty State */
+.empty-state-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+}
+
+.empty-state-spinner {
+    width: 2rem;
+    height: 2rem;
+    border: 2px solid #e5e7eb;
+    border-top: 2px solid #3b82f6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 1rem;
+}
+
+.empty-state-loading-text {
+    color: #64748b;
+    font-size: 0.875rem;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Maintenance State */
+.maintenance-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: #fffbeb;
+    border: 1px solid #fed7aa;
+    border-radius: 12px;
+}
+
+.maintenance-state .empty-state-icon {
+    color: #f59e0b;
+    font-size: 4rem;
+}
+
+.maintenance-state .empty-state-title {
+    color: #92400e;
+    font-size: 1.5rem;
+}
+
+.maintenance-state .empty-state-text {
+    color: #b45309;
+}
+
+/* Coming Soon State */
+.coming-soon-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 12px;
+}
+
+.coming-soon-state .empty-state-icon {
+    color: white;
+    font-size: 4rem;
+}
+
+.coming-soon-state .empty-state-title {
+    color: white;
+    font-size: 1.5rem;
+}
+
+.coming-soon-state .empty-state-text {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Illustration Empty States */
+.empty-state-illustration {
+    max-width: 200px;
+    margin: 0 auto 1rem;
+    opacity: 0.8;
+}
+
+.empty-state-illustration img {
+    width: 100%;
+    height: auto;
+}
+
+/* Compact Empty State */
+.empty-state-compact {
+    padding: 1.5rem;
+    font-size: 0.875rem;
+}
+
+.empty-state-compact .empty-state-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.empty-state-compact .empty-state-title {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.empty-state-compact .empty-state-actions {
+    margin-top: 1rem;
+}
+
+/* Responsive Empty States */
+@media (max-width: 768px) {
+    .empty-state {
+        padding: 2rem 1rem;
+    }
+    
+    .empty-state-lg {
+        padding: 3rem 1rem;
+    }
+    
+    .empty-state i,
+    .empty-state-icon {
+        font-size: 2.5rem;
+    }
+    
+    .empty-state-icon-lg {
+        font-size: 3rem;
+    }
+    
+    .empty-state-title {
+        font-size: 1.125rem;
+    }
+    
+    .empty-state-title-lg {
+        font-size: 1.25rem;
+    }
+    
+    .empty-state-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .maintenance-state,
+    .coming-soon-state {
+        padding: 3rem 1rem;
+    }
+}
